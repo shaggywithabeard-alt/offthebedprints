@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Off The Bed Prints — Custom 3D Prints, Printed Live in Memphis</title>
+<meta name="description" content="Custom 3D prints, printed live in Memphis, TN. Describe your idea or upload your file, pick a material and color from current stock, approve the design, watch it print.">
+<meta property="og:title" content="Off The Bed Prints — Custom 3D Prints, Printed Live">
+<meta property="og:description" content="Describe it or upload your file, pick your material and color, approve the design, watch your order come off the bed. Memphis, TN → ships nationwide.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://offthebedprints.com/">
+<meta property="og:image" content="https://offthebedprints.com/off-the-bed-logo-avatar-square.png">
+<link rel="icon" type="image/png" href="off-the-bed-logo-avatar-square.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#17171a; --panel:#1f1f23; --line:#2c2c31; --orange:#ff5a1f; --text:#f4f2ed; --muted:#b8b4ac; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.55; }
+  .wrap{ max-width:880px; margin:0 auto; padding:0 20px 64px; }
+  .hero{ position:relative; overflow:hidden; text-align:center; border-bottom:1px solid var(--line); }
+  .hero video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero-shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,13,15,.60), rgba(13,13,15,.78) 60%, var(--bg)); }
+  .hero-content{ position:relative; padding:64px 20px 56px; max-width:880px; margin:0 auto; }
+  .hero-logo{ width:132px; height:auto; filter:drop-shadow(0 6px 24px rgba(0,0,0,.55)); }
+  .wordmark{ font-family:'Anton',sans-serif; font-style:italic; font-size:clamp(46px,9vw,84px); line-height:1.02; letter-spacing:.5px; margin-top:14px; text-shadow:0 4px 28px rgba(0,0,0,.6); }
+  .wordsub{ color:var(--orange); font-weight:700; letter-spacing:6px; font-size:15px; margin-top:6px; }
+  .tag{ color:#e8e4dc; font-size:17px; margin-top:16px; text-shadow:0 2px 12px rgba(0,0,0,.7); }
+  .tag b{ color:#fff; }
+  .hero-btns{ justify-content:center; margin-top:22px; }
+  .btn.solid-dark{ background:rgba(20,20,22,.55); border:1px solid rgba(255,255,255,.35); color:#fff; }
+  h2{ font-family:'Anton',sans-serif; font-style:italic; letter-spacing:.5px; font-size:30px; margin:44px 0 6px; text-transform:uppercase; }
+  h2 .o{ color:var(--orange); }
+  .sub{ color:var(--muted); margin-bottom:18px; }
+  .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .card .n{ font-family:'Anton',sans-serif; font-style:italic; color:var(--orange); font-size:22px; }
+  .card p{ color:var(--muted); font-size:14px; margin-top:4px; }
+  .btns{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .btn{ display:inline-block; padding:12px 20px; border-radius:10px; font-weight:700; text-decoration:none; font-size:15px; }
+  .btn.primary{ background:var(--orange); color:#141414; }
+  .btn.ghost{ border:1px solid var(--line); color:var(--text); background:var(--panel); }
+  .btn.disabled{ opacity:.45; pointer-events:none; }
+  form{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; margin-top:8px; }
+  label{ display:block; font-weight:600; font-size:14px; margin:16px 0 6px; }
+  label:first-child{ margin-top:0; }
+  input, select, textarea{ width:100%; background:#141416; border:1px solid var(--line); border-radius:8px; color:var(--text); padding:11px 12px; font-size:15px; font-family:inherit; }
+  textarea{ min-height:110px; resize:vertical; }
+  .hint{ color:var(--muted); font-size:13px; margin-top:5px; }
+  .row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:620px){ .row{ grid-template-columns:1fr; } }
+  .submit{ background:var(--orange); color:#141414; border:none; width:100%; padding:14px; border-radius:10px; font-weight:700; font-size:16px; margin-top:22px; cursor:pointer; }
+  .fee{ background:#241a14; border:1px solid #4a2c17; border-radius:12px; padding:16px; margin-top:18px; }
+  .fee b{ color:var(--orange); }
+  footer{ color:var(--muted); font-size:13px; text-align:center; margin-top:48px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <video autoplay muted loop playsinline poster="hero-poster.jpg">
+    <source src="hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <img class="hero-logo" src="off-the-bed-logo-transparent.png" alt="Off The Bed Prints logo">
+    <div class="wordmark">OFF THE BED</div>
+    <div class="wordsub">PRINTS</div>
+    <p class="tag">Custom 3D prints, printed <b>LIVE</b> 🖨️ Watch your order come off the bed<br>Memphis, TN → ships nationwide</p>
+    <div class="btns hero-btns">
+      <a class="btn primary" href="#order">Start a custom order</a>
+      <a class="btn solid-dark" href="#shop">Shop pre-made prints</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <h2>How custom orders <span class="o">work</span></h2>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><b>Describe it or upload it</b><p>Fill out the form below with your idea, or send your own STL / 3MF file if you already have one.</p></div>
+    <div class="card"><div class="n">2</div><b>Approve the design</b><p>Need us to design it? The design fee is $25, credited toward your order — and we send you a design to approve before anything prints.</p></div>
+    <div class="card"><div class="n">3</div><b>We print it live</b><p>Pick your material and color from what's actually in stock. Your print runs on the FlashForge Creator 5 Pro — watch it happen on stream.</p></div>
+    <div class="card"><div class="n">4</div><b>Ship or pick up</b><p>Ships nationwide, or Memphis local pickup. Made to order — your quote confirms the ready date before you commit.</p></div>
+  </div>
+
+  <h2 id="order">Start a <span class="o">custom order</span></h2>
+  <p class="sub">Everything below goes straight to us. We reply with your quote and next steps. The only thing paid up front is the $25 design fee, and only if we're designing it from scratch — your print itself isn't charged until you approve the design and the price.</p>
+
+  <!-- NOTE (build): first submission triggers a FormSubmit activation email to business@ — confirm it, then swap the action to the random-string endpoint FormSubmit sends so the address isn't in the page source. -->
+  <form action="https://formsubmit.co/business@shaggywithabeard.com" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" value="New Off The Bed custom order">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://offthebedprints.com/thanks.html">
+    <input type="text" name="_honey" style="display:none">
+    <div class="row">
+      <div>
+        <label for="name">Your name</label>
+        <input id="name" name="name" required>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+      </div>
+    </div>
+    <label for="phone">Phone (optional)</label>
+    <input id="phone" name="phone" type="tel">
+
+    <label for="type">What do you need?</label>
+    <select id="type" name="order_type">
+      <option>I have an idea — I need it designed</option>
+      <option>I have my own 3D file (STL / 3MF)</option>
+      <option>I saw something you printed — I want one</option>
+      <option>Something else</option>
+    </select>
+
+    <div class="row">
+      <div>
+        <label for="material">Material</label>
+        <select id="material" name="material">
+          <option value="PLA">PLA — everyday prints, best color choice</option>
+          <option value="PETG">PETG — stronger, water-resistant</option>
+          <option value="ASA">ASA — outdoor / heat / steam-proof</option>
+          <option value="TPU">TPU — flexible, rubber-like</option>
+          <option value="Not sure">Not sure — recommend one for me</option>
+        </select>
+      </div>
+      <div>
+        <label for="color">Color (current stock)</label>
+        <select id="color" name="color">
+          <option data-material="PLA">Matte Charcoal Black (PLA)</option>
+          <option data-material="PLA">Sakura Pink (PLA)</option>
+          <option data-material="PLA">Orange (PLA)</option>
+          <option data-material="PLA">Green (PLA)</option>
+          <option data-material="PLA">Rainbow Candy (PLA, gradient)</option>
+          <option data-material="PETG">Black (PETG)</option>
+          <option data-material="ASA">White (ASA)</option>
+          <option data-material="TPU">Matte Black (TPU)</option>
+          <option data-material="any">Not sure yet</option>
+        </select>
+        <p class="hint">Stock changes as rolls run out — if your pick is gone, we'll tell you what's closest.</p>
+      </div>
+    </div>
+
+    <label for="desc">Describe what you want</label>
+    <textarea id="desc" name="description" placeholder="What is it, how big, what's it for, any text or details on it…" required></textarea>
+
+    <div class="row">
+      <div>
+        <label for="qty">How many?</label>
+        <input id="qty" name="quantity" type="number" min="1" value="1">
+      </div>
+      <div>
+        <label for="deadline">Need it by a date? (optional)</label>
+        <input id="deadline" name="deadline" type="date">
+      </div>
+    </div>
+
+    <div class="fee">
+      <b>Design fee — $25:</b> if we're designing it from scratch, there's a one-time $25 design fee, paid before design work starts. Send the form and we'll reply with your quote and a secure payment link. We send you the design to approve before anything prints — and if you move forward with the print, the $25 comes off your order total. Already have your own file? No design fee, ever.
+    </div>
+
+    <label for="attachment">Your 3D file (optional)</label>
+    <input id="attachment" name="attachment" type="file" accept=".stl,.3mf,.obj,.step,.stp,.zip">
+    <p class="hint">STL / 3MF / OBJ / STEP, up to 10 MB. Bigger than that? Send the request anyway and we'll reply with an upload link.</p>
+
+    <label style="font-weight:400; display:flex; gap:10px; align-items:flex-start; margin-top:20px;">
+      <input type="checkbox" name="rights_confirmed" value="yes" required style="width:auto; margin-top:3px;">
+      <span>Any file or design I submit is mine, or I have permission to have it printed.</span>
+    </label>
+
+    <button class="submit" type="submit">Send my custom order request</button>
+  </form>
+
+  <h2 id="shop">Shop <span class="o">pre-made prints</span></h2>
+  <p class="sub">Ready-designed prints live on our social shops — that's where the live selling happens too.</p>
+  <div class="btns">
+    <a class="btn ghost" href="https://www.instagram.com/offthebedprints">Instagram — @offthebedprints</a>
+    <a class="btn ghost" href="https://www.youtube.com/@offthebedprints">YouTube — Off The Bed Prints</a>
+    <a class="btn ghost" href="https://kick.com/offthebedprints">Kick — offthebedprints</a>
+    <!-- NOTE (build): add TikTok Shop + Clapper links once those storefronts are live. -->
+  </div>
+
+  <footer>Off The Bed Prints · Memphis, TN · Printed live on a FlashForge Creator 5 Pro · PLA prints are not dishwasher/heat safe unless stated</footer>
+
+</div>
+<script>
+  // Keep color choices honest: only show colors actually stocked in the picked material.
+  var material = document.getElementById('material');
+  var color = document.getElementById('color');
+  function filterColors(){
+    var m = material.value, firstVisible = null;
+    for (var i = 0; i < color.options.length; i++){
+      var opt = color.options[i];
+      var show = (m === 'Not sure') || opt.dataset.material === m || opt.dataset.material === 'any';
+      opt.hidden = !show;
+      opt.disabled = !show;
+      if (show && !firstVisible) firstVisible = opt;
+    }
+    if (color.selectedOptions[0] && color.selectedOptions[0].disabled && firstVisible){
+      color.value = firstVisible.value;
+    }
+  }
+  material.addEventListener('change', filterColors);
+  filterColors();
+</script>
+</body>
+</html>
