@@ -184,6 +184,18 @@
 
 </div>
 <script>
+  // Nudge the hero video to play as soon as the browser allows it (iOS pauses
+  // autoplay until it has enough data or a first interaction).
+  (function(){
+    var v = document.querySelector('.hero video');
+    if (!v) return;
+    function tryPlay(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+    v.addEventListener('canplay', tryPlay);
+    document.addEventListener('touchstart', tryPlay, { once:true });
+    document.addEventListener('click', tryPlay, { once:true });
+    tryPlay();
+  })();
+
   // Keep color choices honest: only show colors actually stocked in the picked material.
   var material = document.getElementById('material');
   var color = document.getElementById('color');
