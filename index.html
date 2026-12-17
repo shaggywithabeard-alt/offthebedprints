@@ -32,8 +32,13 @@
      is blocked (e.g. Low Power Mode) the poster shows clean, and playback
      starts on the visitor's first scroll/touch via the retries below. */
   .hero video::-webkit-media-controls-start-playback-button{ display:none !important; -webkit-appearance:none; }
-  .hero-shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,13,15,.60), rgba(13,13,15,.78) 60%, var(--bg)); }
-  .hero-content{ position:relative; padding:64px 20px 56px; max-width:880px; margin:0 auto; }
+  /* Poster layer over the video: iOS draws its play button ON the video, so
+     when autoplay is blocked the button hides under this layer and the hero
+     reads as a still photo. The layer fades out the moment playback starts. */
+  .hero-poster-layer{ position:absolute; inset:0; z-index:1; background:url('hero-poster.jpg') center/cover no-repeat; transition:opacity .6s ease; }
+  .hero.playing .hero-poster-layer{ opacity:0; pointer-events:none; }
+  .hero-shade{ position:absolute; inset:0; z-index:2; background:linear-gradient(180deg, rgba(13,13,15,.60), rgba(13,13,15,.78) 60%, var(--bg)); }
+  .hero-content{ position:relative; z-index:3; padding:64px 20px 56px; max-width:880px; margin:0 auto; }
   .hero-logo{ width:132px; height:auto; filter:drop-shadow(0 6px 24px rgba(0,0,0,.55)); }
   .wordmark{ font-family:'Anton',sans-serif; font-style:italic; font-size:clamp(46px,9vw,84px); line-height:1.02; letter-spacing:.5px; margin-top:14px; text-shadow:0 4px 28px rgba(0,0,0,.6); }
   .wordsub{ color:var(--orange); font-weight:700; letter-spacing:6px; font-size:15px; margin-top:6px; }
@@ -88,6 +93,7 @@
   <video autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg">
     <source src="hero-bg.mp4" type="video/mp4">
   </video>
+  <div class="hero-poster-layer"></div>
   <div class="hero-shade"></div>
   <div class="hero-content">
     <img class="hero-logo" src="off-the-bed-logo-transparent.png" alt="Off The Bed Prints logo">
@@ -225,6 +231,7 @@
     v.muted = true;
     function tryPlay(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
     v.addEventListener('loadeddata', tryPlay);
+    v.addEventListener('playing', function(){ document.querySelector('.hero').classList.add('playing'); });
     v.addEventListener('canplay', tryPlay);
     v.addEventListener('canplaythrough', tryPlay);
     document.addEventListener('touchstart', tryPlay, { once:true });
