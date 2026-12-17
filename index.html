@@ -28,6 +28,7 @@
   .wrap{ max-width:880px; margin:0 auto; padding:0 20px 64px; }
   .hero{ position:relative; overflow:hidden; text-align:center; border-bottom:1px solid var(--line); }
   .hero video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero-media{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
   /* Hide iOS's native start-playback button over the hero video: when autoplay
      is blocked (e.g. Low Power Mode) the poster shows clean, and playback
      starts on the visitor's first scroll/touch via the retries below. */
@@ -35,7 +36,7 @@
   /* Poster layer over the video: iOS draws its play button ON the video, so
      when autoplay is blocked the button hides under this layer and the hero
      reads as a still photo. The layer fades out the moment playback starts. */
-  .hero-poster-layer{ position:absolute; inset:0; z-index:1; background:url('hero-poster.jpg') center/cover no-repeat; transition:opacity .6s ease; }
+  .hero-poster-layer{ position:absolute; inset:0; z-index:0; background:url('hero-poster.jpg') center/cover no-repeat; transition:opacity .6s ease; }
   .hero.playing .hero-poster-layer{ opacity:0; pointer-events:none; }
   .hero-shade{ position:absolute; inset:0; z-index:2; background:linear-gradient(180deg, rgba(13,13,15,.60), rgba(13,13,15,.78) 60%, var(--bg)); }
   .hero-content{ position:relative; z-index:3; padding:64px 20px 56px; max-width:880px; margin:0 auto; }
@@ -96,7 +97,7 @@
        adds .playing), which also covers iOS's native play button in Low
        Power Mode, where autoplay is blocked and the clean poster simply
        stays until the first scroll or touch starts the video. -->
-  <video autoplay muted loop playsinline webkit-playsinline preload="auto" poster="hero-poster.jpg" src="hero-bg.mp4"></video>
+  <img class="hero-media" src="hero-anim.webp" alt="" aria-hidden="true">
   <div class="hero-poster-layer"></div>
   <div class="hero-shade"></div>
   <div class="hero-content">
@@ -224,41 +225,6 @@
 
 </div>
 <script>
-  // Hero video: keep the plain inline <video> playing. The earlier
-  // detached-createElement build got hijacked into iOS's native
-  // fullscreen player inside in-app browsers and never resumed inline,
-  // so the video now lives in the markup from the start and this script
-  // only retries playback (load, scroll, touch, visibility return,
-  // fullscreen exit) and fades the poster layer out while it runs.
-  (function(){
-    var hero = document.querySelector('.hero');
-    if (!hero) return;
-    var v = hero.querySelector('video');
-    if (!v) return;
-    v.muted = true; // property, not just attribute: iOS checks it
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      v.removeAttribute('autoplay');
-      v.pause();
-      return;
-    }
-    function kick(){
-      if (v.paused){
-        var p = v.play();
-        if (p && p.catch) p.catch(function(){});
-      }
-    }
-    v.addEventListener('playing', function(){ hero.classList.add('playing'); });
-    v.addEventListener('pause', function(){ hero.classList.remove('playing'); });
-    v.addEventListener('canplay', kick);
-    v.addEventListener('loadeddata', kick);
-    v.addEventListener('webkitendfullscreen', kick);
-    document.addEventListener('touchstart', kick, { passive:true });
-    document.addEventListener('click', kick);
-    window.addEventListener('scroll', kick, { passive:true });
-    document.addEventListener('visibilitychange', function(){ if (!document.hidden) kick(); });
-    kick();
-  })();
-
   // Keep color choices honest: only show colors actually stocked in the picked material.
   var material = document.getElementById('material');
   var color = document.getElementById('color');
