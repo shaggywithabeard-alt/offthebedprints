@@ -27,7 +27,7 @@
   body{ background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.55; }
   .wrap{ max-width:880px; margin:0 auto; padding:0 20px 64px; }
   .hero{ position:relative; overflow:hidden; text-align:center; border-bottom:1px solid var(--line); }
-  .hero video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(2px) brightness(.94) contrast(1.06) saturate(1.25); transform:scale(1.06); }
+  .hero video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   /* Hide iOS's native start-playback button over the hero video: when autoplay
      is blocked (e.g. Low Power Mode) the poster shows clean, and playback
      starts on the visitor's first scroll/touch via the retries below. */
@@ -35,10 +35,9 @@
   /* Poster layer over the video: iOS draws its play button ON the video, so
      when autoplay is blocked the button hides under this layer and the hero
      reads as a still photo. The layer fades out the moment playback starts. */
-  .hero-poster-layer{ position:absolute; inset:0; z-index:1; background:url('hero-poster.jpg') center/cover no-repeat; transition:opacity .6s ease; filter:blur(2px) brightness(.94) contrast(1.06) saturate(1.25); transform:scale(1.06); }
+  .hero-poster-layer{ position:absolute; inset:0; z-index:1; background:url('hero-poster.jpg') center/cover no-repeat; transition:opacity .6s ease; }
   .hero.playing .hero-poster-layer{ opacity:0; pointer-events:none; }
   .hero-shade{ position:absolute; inset:0; z-index:2; background:linear-gradient(180deg, rgba(13,13,15,.60), rgba(13,13,15,.78) 60%, var(--bg)); }
-  .hero-shade::after{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.08; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size:240px 240px; }
   .hero-content{ position:relative; z-index:3; padding:64px 20px 56px; max-width:880px; margin:0 auto; }
   .hero-logo{ width:132px; height:auto; filter:drop-shadow(0 6px 24px rgba(0,0,0,.55)); }
   .wordmark{ font-family:'Anton',sans-serif; font-style:italic; font-size:clamp(46px,9vw,84px); line-height:1.02; letter-spacing:.5px; margin-top:14px; text-shadow:0 4px 28px rgba(0,0,0,.6); }
