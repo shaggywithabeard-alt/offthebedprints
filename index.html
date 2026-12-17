@@ -28,6 +28,10 @@
   .wrap{ max-width:880px; margin:0 auto; padding:0 20px 64px; }
   .hero{ position:relative; overflow:hidden; text-align:center; border-bottom:1px solid var(--line); }
   .hero video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  /* Hide iOS's native start-playback button over the hero video: when autoplay
+     is blocked (e.g. Low Power Mode) the poster shows clean, and playback
+     starts on the visitor's first scroll/touch via the retries below. */
+  .hero video::-webkit-media-controls-start-playback-button{ display:none !important; -webkit-appearance:none; }
   .hero-shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,13,15,.60), rgba(13,13,15,.78) 60%, var(--bg)); }
   .hero-content{ position:relative; padding:64px 20px 56px; max-width:880px; margin:0 auto; }
   .hero-logo{ width:132px; height:auto; filter:drop-shadow(0 6px 24px rgba(0,0,0,.55)); }
