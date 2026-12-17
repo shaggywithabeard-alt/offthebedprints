@@ -10,7 +10,14 @@
 <meta property="og:description" content="Describe it or upload your file, pick your material and color, approve the design, watch your order come off the bed. Memphis, TN → ships nationwide.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://offthebedprints.com/">
-<meta property="og:image" content="https://offthebedprints.com/off-the-bed-logo-avatar-square.png">
+<meta property="og:image" content="https://offthebedprints.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Off The Bed Prints — custom 3D prints, printed live in Memphis, TN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Off The Bed Prints — Custom 3D Prints, Printed Live">
+<meta name="twitter:description" content="Describe it or upload your file, pick your material and color, approve the design, watch your order come off the bed. Memphis, TN → ships nationwide.">
+<meta name="twitter:image" content="https://offthebedprints.com/og-image.jpg">
 <link rel="icon" type="image/png" href="off-the-bed-logo-avatar-square.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -74,7 +81,7 @@
 </head>
 <body>
 <div class="hero">
-  <video autoplay muted loop playsinline poster="hero-poster.jpg">
+  <video autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg">
     <source src="hero-bg.mp4" type="video/mp4">
   </video>
   <div class="hero-shade"></div>
@@ -203,15 +210,24 @@
 
 </div>
 <script>
-  // Nudge the hero video to play as soon as the browser allows it (iOS pauses
-  // autoplay until it has enough data or a first interaction).
+  // Load and start the hero video as soon as the page loads: force the data
+  // load (iOS otherwise waits), set muted as a property (iOS autoplay checks
+  // the property, not just the attribute), and retry play on every readiness
+  // signal. Interaction retries stay as a fallback for cases like Low Power
+  // Mode, where iOS blocks autoplay until the visitor touches the page.
   (function(){
     var v = document.querySelector('.hero video');
     if (!v) return;
+    v.muted = true;
     function tryPlay(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+    v.addEventListener('loadeddata', tryPlay);
     v.addEventListener('canplay', tryPlay);
+    v.addEventListener('canplaythrough', tryPlay);
     document.addEventListener('touchstart', tryPlay, { once:true });
     document.addEventListener('click', tryPlay, { once:true });
+    window.addEventListener('scroll', tryPlay, { once:true, passive:true });
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) tryPlay(); });
+    v.load();
     tryPlay();
   })();
 
