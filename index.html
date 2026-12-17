@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Off The Bed Prints — Custom 3D Prints, Printed Live in Memphis</title>
 <meta name="description" content="Custom 3D prints, printed live in Memphis, TN. Describe your idea or upload your file, pick a material and color from current stock, approve the design, watch it print.">
-  <meta name="facebook-domain-verification" content="ujo5i4rpfp90z9h24ue7woqy26zakm">
+<meta name="facebook-domain-verification" content="ujo5i4rpfp90z9h24ue7woqy26zakm">
 <meta property="og:title" content="Off The Bed Prints — Custom 3D Prints, Printed Live">
 <meta property="og:description" content="Describe it or upload your file, pick your material and color, approve the design, watch your order come off the bed. Memphis, TN → ships nationwide.">
 <meta property="og:type" content="website">
@@ -51,6 +51,21 @@
   .row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   @media (max-width:620px){ .row{ grid-template-columns:1fr; } }
   .submit{ background:var(--orange); color:#141414; border:none; width:100%; padding:14px; border-radius:10px; font-weight:700; font-size:16px; margin-top:22px; cursor:pointer; }
+  /* Micro-interactions (Dec 16, 2026): button-to-progress, toggle squash, velocity tilt */
+  .submit{ position:relative; overflow:hidden; }
+  .submit .btn-progress{ position:absolute; inset:0; width:0%; background:rgba(20,20,20,.30); }
+  .submit .btn-label{ position:relative; z-index:1; }
+  .submit.is-sending{ pointer-events:none; }
+  .submit.is-sent{ background:#2e9e5b; color:#fff; }
+  select.squash{ animation:squash .38s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes squash{ 0%{ transform:scale(1,1); } 30%{ transform:scale(1.045,.93); } 55%{ transform:scale(.985,1.02); } 100%{ transform:scale(1,1); } }
+  #shop ~ .btns .btn{ transition:transform .5s cubic-bezier(.22,1.4,.36,1); will-change:transform; }
+  #shop ~ .btns.tilting .btn{ transition:none; }
+  @media (prefers-reduced-motion: reduce){
+    select.squash{ animation:none; }
+    #shop ~ .btns .btn{ transition:none; }
+    .submit .btn-progress{ transition:none; }
+  }
   .fee{ background:#241a14; border:1px solid #4a2c17; border-radius:12px; padding:16px; margin-top:18px; }
   .fee b{ color:var(--orange); }
   footer{ color:var(--muted); font-size:13px; text-align:center; margin-top:48px; }
@@ -170,7 +185,7 @@
       <span>Any file or design I submit is mine, or I have permission to have it printed.</span>
     </label>
 
-    <button class="submit" type="submit">Send my custom order request</button>
+    <button class="submit" type="submit"><span class="btn-progress"></span><span class="btn-label">Send my custom order request</span></button>
   </form>
 
   <h2 id="shop">Shop <span class="o">pre-made prints</span></h2>
@@ -217,6 +232,106 @@
   }
   material.addEventListener('change', filterColors);
   filterColors();
+
+  // --- Micro-interactions (Dec 16, 2026) ---
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1) Button-to-progress: the submit button becomes the progress bar while
+  //    the form sends, locks against double-submits, and resets if the
+  //    visitor comes back to the page. Success lands on the thanks page
+  //    the form already redirects to.
+  var orderForm = document.querySelector('form');
+  var submitBtn = orderForm ? orderForm.querySelector('.submit') : null;
+  if (orderForm && submitBtn){
+    var sending = false, progressTimer = null, sentTimer = null;
+    var progressBar = submitBtn.querySelector('.btn-progress');
+    var btnLabel = submitBtn.querySelector('.btn-label');
+    function resetSubmit(){
+      sending = false;
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('is-sending');
+      submitBtn.classList.remove('is-sent');
+      if (progressBar) progressBar.style.width = '0%';
+      if (btnLabel) btnLabel.textContent = 'Send my custom order request';
+      if (progressTimer){ clearInterval(progressTimer); progressTimer = null; }
+      if (sentTimer){ clearTimeout(sentTimer); sentTimer = null; }
+    }
+    orderForm.addEventListener('submit', function(e){
+      if (sending){ e.preventDefault(); return; }
+      sending = true;
+      submitBtn.disabled = true;
+      submitBtn.classList.add('is-sending');
+      if (btnLabel) btnLabel.textContent = 'Sending…';
+      var pct = 0;
+      progressTimer = setInterval(function(){
+        pct += (90 - pct) * 0.08 + 0.4;
+        if (pct > 90) pct = 90;
+        if (progressBar) progressBar.style.width = pct + '%';
+      }, 100);
+      sentTimer = setTimeout(function(){
+        if (progressTimer){ clearInterval(progressTimer); progressTimer = null; }
+        if (progressBar) progressBar.style.width = '100%';
+        submitBtn.classList.add('is-sent');
+        if (btnLabel) btnLabel.textContent = 'Sent ✓ — taking you to the confirmation page';
+      }, 6000);
+    });
+    window.addEventListener('pageshow', function(e){ if (e.persisted) resetSubmit(); });
+  }
+
+  // 2) Toggle squash: the Material and Color pickers stretch and settle
+  //    when a new option is picked.
+  function squash(el){
+    if (!el || reduceMotion) return;
+    el.classList.remove('squash');
+    void el.offsetWidth;
+    el.classList.add('squash');
+  }
+  [material, color].forEach(function(sel){
+    sel.addEventListener('animationend', function(){ sel.classList.remove('squash'); });
+    sel.addEventListener('change', function(){ squash(sel); });
+  });
+  material.addEventListener('change', function(){ squash(color); });
+
+  // 3) Velocity tilt: the shop section's buttons swing subtly with the
+  //    speed of a drag or swipe across them, then spring back to rest.
+  var shopBtnsWrap = document.querySelector('#shop ~ .btns');
+  var shopBtns = shopBtnsWrap ? shopBtnsWrap.querySelectorAll('.btn') : [];
+  if (shopBtnsWrap && shopBtns.length && !reduceMotion){
+    var vel = 0, lastX = null, lastT = 0, tiltRaf = null;
+    function applyTilt(){
+      var deg = Math.max(-5, Math.min(5, vel * 0.05));
+      for (var i = 0; i < shopBtns.length; i++){
+        shopBtns[i].style.transform = 'rotate(' + (deg * (1 - i * 0.07)).toFixed(2) + 'deg) translateX(' + (deg * 0.7).toFixed(1) + 'px)';
+      }
+    }
+    function decayTilt(){
+      vel *= 0.88;
+      if (Math.abs(vel) > 0.05){
+        applyTilt();
+        tiltRaf = requestAnimationFrame(decayTilt);
+      } else {
+        vel = 0;
+        shopBtnsWrap.classList.remove('tilting');
+        for (var i = 0; i < shopBtns.length; i++) shopBtns[i].style.transform = '';
+        tiltRaf = null;
+      }
+    }
+    shopBtnsWrap.addEventListener('pointermove', function(e){
+      var now = performance.now();
+      if (lastX !== null && now > lastT){
+        var instV = (e.clientX - lastX) / Math.max(1, now - lastT) * 16;
+        vel = vel * 0.7 + instV * 0.3;
+        shopBtnsWrap.classList.add('tilting');
+        applyTilt();
+        if (!tiltRaf) tiltRaf = requestAnimationFrame(decayTilt);
+      }
+      lastX = e.clientX; lastT = now;
+    }, { passive:true });
+    shopBtnsWrap.addEventListener('pointerleave', function(){
+      lastX = null;
+      if (!tiltRaf) tiltRaf = requestAnimationFrame(decayTilt);
+    });
+  }
 </script>
 </body>
 </html>
