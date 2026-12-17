@@ -59,6 +59,7 @@
   .submit.is-sent{ background:#2e9e5b; color:#fff; }
   select.squash{ animation:squash .38s cubic-bezier(.34,1.56,.64,1); }
   @keyframes squash{ 0%{ transform:scale(1,1); } 30%{ transform:scale(1.045,.93); } 55%{ transform:scale(.985,1.02); } 100%{ transform:scale(1,1); } }
+  #shop ~ .btns{ touch-action:pan-y; }
   #shop ~ .btns .btn{ transition:transform .5s cubic-bezier(.22,1.4,.36,1); will-change:transform; }
   #shop ~ .btns.tilting .btn{ transition:none; }
   @media (prefers-reduced-motion: reduce){
@@ -327,7 +328,16 @@
       }
       lastX = e.clientX; lastT = now;
     }, { passive:true });
+    shopBtnsWrap.addEventListener('pointerdown', function(e){
+      lastX = e.clientX; lastT = performance.now();
+    }, { passive:true });
     shopBtnsWrap.addEventListener('pointerleave', function(){
+      lastX = null;
+      if (!tiltRaf) tiltRaf = requestAnimationFrame(decayTilt);
+    });
+    // Touch: the browser takes over vertical scrolls (pan-y) and cancels the
+    // pointer — reset cleanly so the tilt springs back instead of sticking.
+    shopBtnsWrap.addEventListener('pointercancel', function(){
       lastX = null;
       if (!tiltRaf) tiltRaf = requestAnimationFrame(decayTilt);
     });
