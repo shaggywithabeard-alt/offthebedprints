@@ -90,9 +90,13 @@
 </head>
 <body>
 <div class="hero">
-  <video autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg">
-    <source src="hero-bg.mp4" type="video/mp4">
-  </video>
+  <!-- No <video> element in the markup on purpose: iOS stamps its native
+       play button on any unplayed video in the page (Low Power Mode blocks
+       autoplay), and neither the CSS hide rule nor a cover layer reliably
+       suppresses it. The script below creates the video detached, starts
+       playback off-page, and only inserts it once it is actually playing —
+       so there is never an unplayed video for iOS to stamp. Until then the
+       poster layer below is the hero. -->
   <div class="hero-poster-layer"></div>
   <div class="hero-shade"></div>
   <div class="hero-content">
@@ -220,23 +224,48 @@
 
 </div>
 <script>
-  // Load and start the hero video as soon as the page loads: force the data
-  // load (iOS otherwise waits), set muted as a property (iOS autoplay checks
-  // the property, not just the attribute), and retry play on every readiness
-  // signal. Interaction retries stay as a fallback for cases like Low Power
-  // Mode, where iOS blocks autoplay until the visitor touches the page.
+  // Hero video, bulletproof version: the <video> is created detached and
+  // only inserted into the hero once playback has actually started. iOS
+  // stamps its native play button on any unplayed video sitting in the
+  // page — Low Power Mode blocks autoplay, so an in-page video there shows
+  // the button no matter what CSS or cover layers sit over it. A detached
+  // video has nothing to stamp. If autoplay is blocked, the poster layer
+  // stays as a clean still and the first scroll/touch/click starts
+  // playback, then the video fades in already moving.
   (function(){
-    var v = document.querySelector('.hero video');
-    if (!v) return;
-    v.muted = true;
-    function tryPlay(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-    v.addEventListener('loadeddata', tryPlay);
-    v.addEventListener('playing', function(){ document.querySelector('.hero').classList.add('playing'); });
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var v = document.createElement('video');
+    v.muted = true;               // property, not just attribute: iOS checks it
+    v.loop = true;
+    v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('muted', '');
+    v.preload = 'auto';
+    v.poster = 'hero-poster.jpg';
+    var src = document.createElement('source');
+    src.src = 'hero-bg.mp4';
+    src.type = 'video/mp4';
+    v.appendChild(src);
+    var inserted = false;
+    function insert(){
+      if (inserted) return;
+      inserted = true;
+      hero.insertBefore(v, hero.firstChild);
+      // Next frame so the poster layer's opacity transition actually runs.
+      requestAnimationFrame(function(){ hero.classList.add('playing'); });
+    }
+    v.addEventListener('playing', insert);
+    function tryPlay(){
+      if (inserted) return;
+      var p = v.play();
+      if (p && p.then) p.then(insert).catch(function(){ /* blocked: poster stays, retry on interaction */ });
+    }
     v.addEventListener('canplay', tryPlay);
-    v.addEventListener('canplaythrough', tryPlay);
-    document.addEventListener('touchstart', tryPlay, { once:true });
-    document.addEventListener('click', tryPlay, { once:true });
-    window.addEventListener('scroll', tryPlay, { once:true, passive:true });
+    document.addEventListener('touchstart', tryPlay, { passive:true });
+    document.addEventListener('click', tryPlay);
+    window.addEventListener('scroll', tryPlay, { passive:true });
     document.addEventListener('visibilitychange', function(){ if (!document.hidden) tryPlay(); });
     v.load();
     tryPlay();
