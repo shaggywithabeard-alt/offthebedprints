@@ -87,6 +87,9 @@
   .fee{ background:#241a14; border:1px solid #4a2c17; border-radius:12px; padding:16px; margin-top:18px; }
   .fee b{ color:var(--orange); }
   footer{ color:var(--muted); font-size:13px; text-align:center; margin-top:48px; }
+  .footnav{ display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:center; margin-bottom:12px; }
+  .footnav a{ color:var(--text); font-weight:600; font-size:14px; text-decoration:none; }
+  .footnav a:hover{ color:var(--orange); }
 </style>
 </head>
 <body>
@@ -221,7 +224,15 @@
     <!-- NOTE (build): add TikTok Shop + Clapper links once those storefronts are live. -->
   </div>
 
-  <footer>Off The Bed Prints · Memphis, TN · Printed live on a FlashForge Creator 5 Pro · PLA prints are not dishwasher/heat safe unless stated</footer>
+  <footer>
+    <nav class="footnav">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="returns.html">Returns &amp; Refunds</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="mailto:orders@offthebedprints.com">Contact</a>
+    </nav>
+    Off The Bed Prints · Memphis, TN · Printed live on a FlashForge Creator 5 Pro · PLA prints are not dishwasher/heat safe unless stated
+  </footer>
 
 </div>
 <script>
